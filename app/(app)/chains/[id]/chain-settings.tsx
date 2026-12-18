@@ -18,7 +18,7 @@ export default function ChainSettings({ id, initialSlug, initialDescription, ini
   const dirty = slug !== initialSlug || description !== initialDescription || mix !== String(initialMix);
 
   return (
-    <section id="settings" className={`${cardClass} scroll-mt-32 space-y-3`}>
+    <section id="settings" className={`${cardClass} scroll-mt-40 space-y-3`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h1 className="font-mono text-2xl font-bold">{initialSlug}</h1>
         <button

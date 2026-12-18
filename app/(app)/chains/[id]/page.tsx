@@ -64,7 +64,7 @@ export default async function ChainPage({ params }: PageProps<'/chains/[id]'>) {
 
       <nav
         aria-label="Sections"
-        className="sticky top-[57px] z-[5] -mx-1 flex gap-1 overflow-x-auto rounded-full border border-zinc-200 bg-white p-1 text-sm shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+        className="sticky top-20 z-[5] -mx-1 flex gap-1 overflow-x-auto rounded-full border border-zinc-200 bg-white p-1 text-sm shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
       >
         {SECTIONS.map((s) => (
           <a
@@ -81,7 +81,7 @@ export default async function ChainPage({ params }: PageProps<'/chains/[id]'>) {
 
       <RunPanel flavorId={flavorId} hasSteps={(steps ?? []).length > 0} />
 
-      <section id="results" className={`${cardClass} scroll-mt-32`}>
+      <section id="results" className={`${cardClass} scroll-mt-40`}>
         <h2 className="font-semibold">Results</h2>
         <p className="mb-3 text-sm text-zinc-500">
           Jokes this style wrote, newest first (last 50), from test runs and from Lion Laughs. Score = ▲ minus ▼ votes.

@@ -174,7 +174,7 @@ export default function StepsEditor({ flavorId, steps, models }: { flavorId: num
   const [pending, startTransition] = useTransition();
 
   return (
-    <section id="steps" className={`${cardClass} scroll-mt-32 space-y-3`}>
+    <section id="steps" className={`${cardClass} scroll-mt-40 space-y-3`}>
       <div>
         <h2 className="font-semibold">Writing steps</h2>
         <p className="text-sm text-zinc-500">

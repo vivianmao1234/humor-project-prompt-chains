@@ -18,7 +18,7 @@ export default function RunPanel({ flavorId, hasSteps }: { flavorId: number; has
     });
 
   return (
-    <section id="test" className={`${cardClass} scroll-mt-32 space-y-3`}>
+    <section id="test" className={`${cardClass} scroll-mt-40 space-y-3`}>
       <div>
         <h2 className="font-semibold">Test run</h2>
         <p className="text-sm text-zinc-500">
