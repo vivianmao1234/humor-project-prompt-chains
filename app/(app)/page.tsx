@@ -23,9 +23,9 @@ export default async function ChainsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Prompt chains</h1>
+        <h1 className="text-2xl font-bold">Joke styles</h1>
         <p className="text-sm text-zinc-500">
-          Each chain is a caption style: a list of LLM steps that run in order, each one feeding the next.
+          Each joke style is a prompt chain: AI steps that run in order, each one feeding the next.
         </p>
       </div>
 
@@ -45,7 +45,7 @@ export default async function ChainsPage() {
                   {c.humor_flavor_steps.length} step{c.humor_flavor_steps.length === 1 ? '' : 's'}
                 </span>
                 <span className="rounded bg-zinc-100 px-2 py-0.5 dark:bg-zinc-800">
-                  {c.captions.length} caption{c.captions.length === 1 ? '' : 's'} made
+                  {c.captions.length} joke{c.captions.length === 1 ? '' : 's'} made
                 </span>
                 <span
                   className={`rounded px-2 py-0.5 ${
@@ -54,7 +54,7 @@ export default async function ChainsPage() {
                       : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800'
                   }`}
                 >
-                  {mix(c) > 0 ? `Live in rating app: ${mix(c)} per request` : 'Not live in rating app'}
+                  {mix(c) > 0 ? `On in Lion Laughs: ${mix(c)} per click` : 'Off in Lion Laughs'}
                 </span>
               </p>
             </Link>

@@ -16,8 +16,10 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-8">
       <div className="text-center">
         <p className="text-sm font-medium uppercase tracking-wide text-zinc-500">Lion Laughs</p>
-        <h1 className="text-3xl font-bold">Prompt Chains</h1>
-        <p className="mt-2 text-zinc-500">Superadmins only. Sign in with Google to continue.</p>
+        <h1 className="text-3xl font-bold">Joke Styles</h1>
+        <p className="mt-2 max-w-sm text-zinc-500">
+          Build and test the prompt chains that write the jokes. Staff only: sign in with Google to continue.
+        </p>
       </div>
       <button
         onClick={signInWithGoogle}

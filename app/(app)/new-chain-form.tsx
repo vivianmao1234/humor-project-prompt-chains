@@ -9,9 +9,9 @@ export default function NewChainForm() {
 
   return (
     <form action={formAction} className={`${cardClass} space-y-3`}>
-      <p className="font-semibold">New prompt chain</p>
+      <p className="font-semibold">New joke style</p>
       <div className="flex flex-col gap-2 md:flex-row">
-        <input name="slug" required placeholder="name-with-dashes, e.g. dining-hall-roasts" className={`${inputClass} md:w-72`} />
+        <input name="slug" required placeholder="Name with dashes, e.g. dining-hall-roasts" className={`${inputClass} md:w-72`} />
         <input name="description" placeholder="What kind of humor is this? (optional)" className={`${inputClass} flex-1`} />
         <button disabled={pending} className={buttonClass}>{pending ? 'Creating…' : 'Create'}</button>
       </div>

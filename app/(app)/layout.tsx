@@ -11,8 +11,9 @@ export default async function AppLayout({ children }: LayoutProps<'/'>) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-3">
-          <Link href="/" className="font-bold">
-            🦁 Lion Laughs <span className="font-normal text-zinc-500">Prompt Chains</span>
+          <Link href="/" className="font-display text-2xl font-bold leading-none tracking-tight">
+            Lion <span className="text-navy dark:text-sky">Laughs</span>{' '}
+            <span className="text-base font-normal text-zinc-500">Joke Styles</span>
           </Link>
           <div className="ml-auto flex items-center gap-3 text-sm">
             <ThemePicker />

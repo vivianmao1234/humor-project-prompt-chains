@@ -9,6 +9,13 @@ import { cardClass } from '../../ui';
 // Running a chain makes one LLM call per step (plus fallbacks when Gemini is busy).
 export const maxDuration = 120;
 
+const SECTIONS = [
+  { href: '#settings', label: 'Settings' },
+  { href: '#steps', label: 'Writing steps' },
+  { href: '#test', label: 'Test run' },
+  { href: '#results', label: 'Results' },
+];
+
 type Caption = {
   id: number;
   content: string;
@@ -46,7 +53,7 @@ export default async function ChainPage({ params }: PageProps<'/chains/[id]'>) {
 
   return (
     <div className="space-y-6">
-      <Link href="/" className="text-sm text-zinc-500 hover:underline">← All chains</Link>
+      <Link href="/" className="text-sm text-zinc-500 hover:underline">← All joke styles</Link>
 
       <ChainSettings
         id={flavor.id}
@@ -55,17 +62,32 @@ export default async function ChainPage({ params }: PageProps<'/chains/[id]'>) {
         initialMix={mixRow?.caption_count ?? 0}
       />
 
+      <nav
+        aria-label="Sections"
+        className="sticky top-[57px] z-[5] -mx-1 flex gap-1 overflow-x-auto rounded-full border border-zinc-200 bg-white p-1 text-sm shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        {SECTIONS.map((s) => (
+          <a
+            key={s.href}
+            href={s.href}
+            className="flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-center text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          >
+            {s.label}
+          </a>
+        ))}
+      </nav>
+
       <StepsEditor flavorId={flavorId} steps={(steps ?? []) as Step[]} models={(models ?? []) as ModelOption[]} />
 
       <RunPanel flavorId={flavorId} hasSteps={(steps ?? []).length > 0} />
 
-      <section className={cardClass}>
-        <h2 className="font-semibold">Captions this chain produced</h2>
+      <section id="results" className={`${cardClass} scroll-mt-32`}>
+        <h2 className="font-semibold">Results</h2>
         <p className="mb-3 text-sm text-zinc-500">
-          Newest first (last 50), from test runs here and from the rating app. Score = ▲ minus ▼ votes.
+          Jokes this style wrote, newest first (last 50), from test runs and from Lion Laughs. Score = ▲ minus ▼ votes.
         </p>
         {media.length === 0 ? (
-          <p className="text-sm text-zinc-500">Nothing yet. Run the chain above to generate some.</p>
+          <p className="text-sm text-zinc-500">Nothing yet. Do a test run above to write some.</p>
         ) : (
           <ul className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {media.map((c) => {

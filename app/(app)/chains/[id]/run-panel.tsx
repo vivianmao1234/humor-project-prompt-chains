@@ -18,11 +18,11 @@ export default function RunPanel({ flavorId, hasSteps }: { flavorId: number; has
     });
 
   return (
-    <section className={`${cardClass} space-y-3`}>
+    <section id="test" className={`${cardClass} scroll-mt-32 space-y-3`}>
       <div>
-        <h2 className="font-semibold">Test this chain</h2>
+        <h2 className="font-semibold">Test run</h2>
         <p className="text-sm text-zinc-500">
-          Runs every step in order and saves the captions. They appear below and in the rating app’s feed.
+          Runs every step in order and saves the jokes. They show up in Results below and in Lion Laughs.
         </p>
       </div>
       <form
@@ -38,11 +38,11 @@ export default function RunPanel({ flavorId, hasSteps }: { flavorId: number; has
           className={`${inputClass} flex-1`}
         />
         <label className="flex items-center gap-2 text-sm">
-          <span className="text-zinc-500">Captions</span>
+          <span className="text-zinc-500">Jokes</span>
           <input type="number" min={1} max={5} value={count} onChange={(e) => setCount(e.target.value)} className={`${inputClass} w-16`} />
         </label>
         <button disabled={pending || !hasSteps} className={buttonClass}>
-          {pending ? 'Running… (up to a minute)' : 'Run chain'}
+          {pending ? 'Running… (up to a minute)' : 'Run test'}
         </button>
       </form>
       {!hasSteps && <p className="text-sm text-amber-600">Add at least one step first.</p>}
@@ -65,7 +65,7 @@ export default function RunPanel({ flavorId, hasSteps }: { flavorId: number; has
       )}
       {result && 'captions' in result && result.captions.length > 0 && (
         <div className="rounded-lg border border-green-200 bg-green-50 p-3 dark:border-green-900 dark:bg-green-950/40">
-          <p className="mb-1 text-sm font-semibold">Saved {result.captions.length} caption{result.captions.length === 1 ? '' : 's'}:</p>
+          <p className="mb-1 text-sm font-semibold">Saved {result.captions.length} joke{result.captions.length === 1 ? '' : 's'}:</p>
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {result.captions.map((c) => <li key={c}>{c}</li>)}
           </ul>

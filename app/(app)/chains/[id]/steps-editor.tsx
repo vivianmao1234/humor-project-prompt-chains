@@ -50,7 +50,7 @@ function StepFields({ draft, setDraft, models }: { draft: Draft; setDraft: (d: D
           ))}
         </select>
         <label className="flex items-center gap-2 text-sm">
-          <span className="text-zinc-500">Temp</span>
+          <span className="text-zinc-500" title="0 = safe and predictable, 2 = wild">Creativity</span>
           <input
             type="number"
             min={0}
@@ -71,7 +71,7 @@ function StepFields({ draft, setDraft, models }: { draft: Draft; setDraft: (d: D
       />
       <p className="text-xs text-zinc-500">
         Placeholders: {PLACEHOLDERS.map((p) => <code key={p} className="mr-1 rounded bg-zinc-100 px-1 dark:bg-zinc-800">{p}</code>)}.
-        The last step must return a JSON array of captions.
+        The last step must return a JSON array of jokes.
       </p>
     </div>
   );
@@ -110,7 +110,7 @@ function StepCard({ step, index, total, flavorId, models }: {
         <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-xs text-blue-800 dark:bg-blue-950 dark:text-blue-300">
           {model?.api_model_id ?? 'no model'}
         </span>
-        <span className="text-xs text-zinc-500">temp {Number(step.temperature).toFixed(1)}</span>
+        <span className="text-xs text-zinc-500">creativity {Number(step.temperature).toFixed(1)}</span>
         <div className="ml-auto flex gap-1">
           <button
             aria-label={`Move step ${step.step_order} up`}
@@ -174,9 +174,9 @@ export default function StepsEditor({ flavorId, steps, models }: { flavorId: num
   const [pending, startTransition] = useTransition();
 
   return (
-    <section className={`${cardClass} space-y-3`}>
+    <section id="steps" className={`${cardClass} scroll-mt-32 space-y-3`}>
       <div>
-        <h2 className="font-semibold">Steps</h2>
+        <h2 className="font-semibold">Writing steps</h2>
         <p className="text-sm text-zinc-500">
           Steps run top to bottom. Each step’s output is available to the next as{' '}
           <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">{'{{previous_output}}'}</code>. Use ↑ ↓ to reorder.

@@ -6,6 +6,35 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+}
+
+/* Same palette as Lion Laughs (navy, blue and gold on warm paper). The gray and blue scales are
+   remapped here so every screen picks it up without changing each class. */
+@theme {
+  --color-zinc-50: #f7f4ee;
+  --color-zinc-100: #efeae0;
+  --color-zinc-200: #e4ded3;
+  --color-zinc-300: #d3cbbc;
+  --color-zinc-400: #7d8796;
+  --color-zinc-500: #5a6678;
+  --color-zinc-600: #465267;
+  --color-zinc-700: #1d3557;
+  --color-zinc-800: #1b2d47;
+  --color-zinc-900: #0e1b2e;
+  --color-zinc-950: #0a1322;
+  --color-blue-50: #e6eef7;
+  --color-blue-300: #9cc3e6;
+  --color-blue-600: #1d3557;
+  --color-blue-700: #24558f;
+  --color-blue-800: #1d3557;
+  --color-blue-950: #1b2d47;
+  --color-navy: #1d3557;
+  --color-sky: #9cc3e6;
+}
+
+@layer base {
+  h1, h2 { font-family: var(--font-display); letter-spacing: -0.01em; }
 }
 
 :root {
@@ -14,6 +43,8 @@
 
 :root.dark {
   color-scheme: dark;
+  /* Secondary text needs a lighter gray on the dark background. */
+  --color-zinc-500: #9aa7b8;
 }
 
 body {
